@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.3.0](https://github.com/BennyKok/unity-toolbar-buttons/compare/v2.2.0...v2.3.0) (2025-11-20)
+
+
+### Features
+
+* add a default btn for opening Fork (windows) ([2ee2538](https://github.com/BennyKok/unity-toolbar-buttons/commit/2ee2538483e60932ef37c4b4d2b76183eb76e074))
+* add button to enter play mode and start recording using the default recording button ([aa13246](https://github.com/BennyKok/unity-toolbar-buttons/commit/aa13246c66dd4e053baf731256df71c524a6352c))
+* added OpenTerminal & OpenFolder button ([195146f](https://github.com/BennyKok/unity-toolbar-buttons/commit/195146fce457bb842041992fe83d338311bc1db3))
+* better scene path grouping with showing all scenes ([8c72a77](https://github.com/BennyKok/unity-toolbar-buttons/commit/8c72a77cce63c785ae69ab244a7f38dcc32605c3))
+* using advanced drop down for scenes, optional shortcut : s ([0cdfcad](https://github.com/BennyKok/unity-toolbar-buttons/commit/0cdfcadf2f9ad908afdb476bb6729a6afc00d85a))
+
+
+### Bug Fixes
+
+* disable ShowBootstrapScene button ([50f5daa](https://github.com/BennyKok/unity-toolbar-buttons/commit/50f5daa38977c67824f36bb9113a64d1defc28a4))
+* updated advanced dropdown ([2532e38](https://github.com/BennyKok/unity-toolbar-buttons/commit/2532e38e203f2bdb4c96008aed56e33a428c5c32))
+
 ## 2.2.2 (2021-10-14)
 
 * Save current Scenes Dropdown State in EditorPrefs after loading the scene.
