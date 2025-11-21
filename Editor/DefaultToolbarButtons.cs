@@ -167,6 +167,55 @@ namespace BennyKok.ToolbarButtons
             });
             a.ShowAsContext(10);
         }
+        
+        [ToolbarButton("SceneViewCamera@2x", "Start Recording")]
+        public static void StartRecording()
+        {
+            var packageId = "com.unity.recorder";
+
+            PackageInfo[] packages = PackageInfo.GetAllRegisteredPackages();
+            PackageInfo packageInfo = packages.FirstOrDefault(p => p.name == packageId);
+
+            if (packageInfo == null)
+            {
+                Debug.Log("Please install Unity Recorder from Package Manager first.");
+                return;
+            }
+            
+            // Get the UnityEditor.Recorder assembly
+            var recorderAssembly = Assembly.Load("Unity.Recorder.Editor");
+            if (recorderAssembly == null)
+            {
+                return;
+            }
+
+            // Get the RecorderWindow type
+            var windowType = recorderAssembly.GetType("UnityEditor.Recorder.RecorderWindow");
+            if (windowType == null)
+            {
+                return;
+            }
+
+            // Get the current recorder window
+            var window = EditorWindow.GetWindow(windowType);
+            if (window == null)
+            {
+                return;
+            }
+
+            // Use reflection to call StartRecording
+            var startRecordingMethod = windowType.GetMethod(
+                "StartRecording",
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic
+            );
+
+            if (startRecordingMethod == null)
+            {
+                return;
+            }
+
+            startRecordingMethod.Invoke(window, null);
+        }
 
         //[ToolbarButton("UnityEditor.GameView", "Show Bootstrap Scene")]
         //public static void ShowBootstrapScene()
